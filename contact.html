@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Emambya Radio 95.4</title>
+  <meta name="description" content="Contact Emambya Radio 95.4 — enquiries, show proposals, technical support and volunteering." />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="page-root">
+  <a class="visually-hidden" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Emambya Radio 95.4 Home">
+        <img src="emambya logo 1.png" alt="Emambya Radio 95.4 logo" class="logo">
+        <div class="brand-text">
+          <strong>Emambya Radio</strong>
+          <small>95.4 FM</small>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="listen.html" class="listen-link">Listen</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="login.html" class="login-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <div class="hero-inner" style="grid-template-columns:1fr">
+        <div class="hero-content">
+          <h1>Contact the station</h1>
+          <p class="tagline">Questions, show proposals, reports and community requests — we're here to help.</p>
+          <p class="muted">Prefer email? <strong id="contactEmailDisplay">emambyafm@gmail.com</strong> • Phone:0774354982 or 0700297190 <strong id="contactPhone">+255 700 000 000</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="form-h" style="margin-top:18px">
+      <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+        <form id="contactForm" class="card" style="flex:1 1 520px;min-width:280px" aria-describedby="form-desc" autocomplete="on">
+          <!-- FOR STATIC HOSTS: keep the hidden form-name input for Netlify/Vercel forms -->
+          <input type="hidden" name="form-name" value="contact">
+
+          <h2 id="form-h">Send us a message</h2>
+          <p id="form-desc" class="muted">We'll reply within 2 business days. Use this form for show proposals, volunteering and technical reports.</p>
+
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" required placeholder="Full name">
+
+          <label for="email">Your email</label>
+          <input id="email" name="email" type="email" required placeholder="name@example.org">
+
+          <label for="reason">Reason</label>
+          <select id="reason" name="reason" required>
+            <option value="general">General enquiry</option>
+            <option value="show">Propose a show</option>
+            <option value="volunteer">Volunteer / training</option>
+            <option value="technical">Technical / reception report</option>
+            <option value="press">Press / media</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="6" required placeholder="Tell us how we can help"></textarea>
+
+          <!-- Honeypot for bots (kept visually hidden but accessible to screenreaders as hidden field) -->
+          <label class="visually-hidden" for="website">Leave this field empty</label>
+          <input id="website" name="website" type="text" class="visually-hidden" autocomplete="off" tabindex="-1">
+
+          <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+            <label style="display:flex;gap:8px;align-items:center"><input id="consent" name="consent" type="checkbox" required> I agree to be contacted about this enquiry</label>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:14px;align-items:center">
+            <button class="btn btn-primary" type="submit">Send message</button>
+            <button class="btn btn-ghost" type="reset">Reset</button>
+            <button class="btn" id="downloadVcard" type="button">Download vCard</button>
+          </div>
+
+          <div id="formStatus" role="status" aria-live="polite" style="margin-top:12px"></div>
+
+          <p class="muted" style="margin-top:12px">We respect your privacy — contact details are used only to reply. See our <a href="#privacy">privacy notes</a> below.</p>
+        </form>
+
+        <aside style="flex:0 0 320px;min-width:260px;">
+          <div class="card">
+            <h3>Station contact</h3>
+            <p class="muted">Emambya Radio — 95.4 FM</p>
+            <p><strong id="contactAddr">[  PO Box 503, Kakumiro Uganda]</strong></p>
+            <p>Phone: <a href="tel:+255700000000" id="contactPhoneLink">+256774354982 Or 0700297190</a></p>
+            <p>Email: <a href="mailto:contact@emambyaradio.org" id="contactEmailLink">emambyafm@gmail.com</a></p>
+            <p class="muted">Office hours: Mon–Fri, 09:00AM—5:00PM</p>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3>Visit / events</h3>
+            <p>We host community visits and open studio sessions — book in advance.</p>
+            <p><a href="contact.html#main">Request a visit →</a></p>
+          </div>
+
+          <div class="card" style="margin-top:12px">
+            <h3 id="privacy">Privacy & data</h3>
+            <p class="muted">Messages are retained only to respond to your enquiry or if required by law. We do not sell personal data.</p>
+            <p class="muted">If you need records removed, email <a href="mailto:emambyafm@gmail.com">emambyafm@gmail.com</a>.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container" style="margin-top:28px">
+      <h2>Reception reports & technical help</h2>
+      <p class="muted">If your FM reception is poor, tell us: approximate location, time, and whether the issue is constant or intermittent.</p>
+      <p>For events, we provide a clean stream feed and technical support — contact the engineering team via the form above.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <small>© Emambya Radio — 95.4 FM</small>
+        <div class="muted">Broadcasting community news and music</div>
+      </div>
+      <div class="social">
+      <a href="EmambyaFM" link="EmambyaFM">Facebook</a>
+        <a href="tiktok.com/@emambyafmradio" link="@emambyafmradio">TikTok</a>
+        <a href="0793336556" link="0793336556">Whatsapp</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      // === CONFIG: change these to your real contacts ===
+      const CONTACT_EMAIL = 'emambyafm@gmail.com';
+      const CONTACT_PHONE = '+256774354982 OR 0700297190';
+      const CONTACT_ADDR = '[ P.O Box 503, Kakumiro Uganda]';
+      // ==================================================
+
+      // Populate visible placeholders
+      document.getElementById('contactEmailDisplay').textContent = CONTACT_EMAIL;
+      document.getElementById('contactEmailLink').href = 'mailto:' + CONTACT_EMAIL;
+      document.getElementById('contactPhone').textContent = CONTACT_PHONE;
+      document.getElementById('contactPhoneLink').href = 'tel:' + CONTACT_PHONE;
+      document.getElementById('contactAddr').textContent = CONTACT_ADDR;
+
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+
+      function setStatus(msg, ok=true){
+        status.textContent = msg;
+        status.className = ok ? '' : 'muted';
+      }
+
+      function clearStatus(){ status.textContent = ''; }
+
+      // Build a mailto fallback when no server endpoint is available
+      function mailtoFallback(data){
+        const subject = encodeURIComponent((data.reason || 'General enquiry') + ' — ' + (data.name || '')); 
+        const body = encodeURIComponent(`Name: ${data.name}\nEmail: ${data.email}\nReason: ${data.reason}\n\nMessage:\n${data.message}`);
+        const mailto = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        window.location.href = mailto;
+      }
+
+      // Simple client-side validation (HTML does most of it)
+      form.addEventListener('submit', async (ev) =>{
+        ev.preventDefault();
+        clearStatus();
+
+        const fd = new FormData(form);
+        // Honeypot check
+        if(fd.get('website')){
+          setStatus('Submission rejected.', false);
+          return;
+        }
+
+        const data = {
+          name: fd.get('name'),
+          email: fd.get('email'),
+          reason: fd.get('reason'),
+          message: fd.get('message')
+        };
+
+        setStatus('Sending…');
+
+        // Try posting to a server endpoint first (if you add one at /contact)
+        try{
+          const resp = await fetch('/contact', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify(data)
+          });
+
+          if(resp.ok){
+            setStatus('Thanks — we received your message. We will reply soon. ✅');
+            form.reset();
+            return;
+          }
+
+          // if server returned 4xx/5xx, fallback to mailto
+          mailtoFallback(data);
+        }catch(err){
+          // No backend — open user's mail client as fallback
+          mailtoFallback(data);
+        }
+      });
+
+      // vCard download for station contact
+      document.getElementById('downloadVcard').addEventListener('click', ()=>{
+        const vcf = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'FN:Emambya Radio',
+          `ORG:Emambya Radio 95.4`,
+          `TEL:${CONTACT_PHONE}`,
+          `EMAIL:${CONTACT_EMAIL}`,
+          `ADR:;;${CONTACT_ADDR.replace(/,/g,';') || ''}`,
+          'URL:about.html',
+          'END:VCARD'
+        ].join('\r\n');
+        const blob = new Blob([vcf], {type: 'text/vcard'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'emambya-contact.vcf'; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=> URL.revokeObjectURL(url), 3000);
+      });
+
+      // Dev helper: show example Netlify form HTML comment (no-op in production)
+      // To wire to Netlify, add `data-netlify="true"` to the <form> and keep the hidden input 'form-name'.
+
+    })();
+  </script>
+</body>
+</html>

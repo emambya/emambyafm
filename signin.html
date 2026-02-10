@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign up — Emambya Radio 95.4</title>
+  <meta name="description" content="Create an account for Emambya Radio — presenter and volunteer sign-up (demo)." />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="page-root">
+  <a class="visually-hidden" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Emambya Radio 95.4 Home">
+        <img src="emambya logo 1.png" alt="Emambya Radio 95.4 logo" class="logo">
+        <div class="brand-text">
+          <strong>Emambya Radio</strong>
+          <small>95.4 FM</small>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="listen.html" class="listen-link">Listen</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="login-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" style="padding-bottom:8px">
+      <div class="hero-inner" style="grid-template-columns:1fr">
+        <div class="hero-content">
+          <h1>Create an account</h1>
+          <p class="tagline">Sign up to apply for shows, upload demos and join as a volunteer.</p>
+          <p class="muted">This is a front-end demo — integrate server-side auth before accepting real accounts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:18px;display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+      <form id="signupForm" class="card" style="flex:1 1 520px;min-width:280px" autocomplete="on" novalidate>
+        <input type="hidden" name="form-name" value="signup">
+
+        <h2>Sign up</h2>
+        <p class="muted">Create an account to access presenter tools and volunteer resources.</p>
+
+        <label for="fullname">Full name</label>
+        <input id="fullname" name="fullname" type="text" required placeholder="Your full name" autocomplete="name">
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.org" autocomplete="email">
+
+        <label for="role">I'm signing up as</label>
+        <select id="role" name="role" required>
+          <option value="presenter">Presenter</option>
+          <option value="volunteer">Volunteer</option>
+          <option value="listener">Listener / supporter</option>
+        </select>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required minlength="8" placeholder="Create a password" autocomplete="new-password">
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:6px">
+          <progress id="pwStrength" value="0" max="4" style="width:160px;appearance:none;height:10px;border-radius:8px;overflow:hidden"></progress>
+          <small id="pwHint" class="muted">Use 8+ characters, mix letters & numbers</small>
+          <button type="button" id="togglePw" class="btn btn-ghost" aria-pressed="false" style="margin-left:auto">Show</button>
+        </div>
+
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" required placeholder="Repeat password" autocomplete="new-password">
+
+        <label for="invite">Invite code (optional)</label>
+        <input id="invite" name="invite" type="text" placeholder="If you have one">
+
+        <!-- honeypot -->
+        <label class="visually-hidden" for="fax">Fax number</label>
+        <input id="fax" name="fax" class="visually-hidden" autocomplete="off" tabindex="-1">
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+          <label style="display:flex;gap:8px;align-items:center"><input id="terms" name="terms" type="checkbox" required> I agree to the station's terms and privacy policy</label>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:14px;align-items:center">
+          <button class="btn btn-primary" type="submit">Create account</button>
+          <button class="btn btn-ghost" type="reset">Reset</button>
+          <a class="btn" href="login.html">Already have an account?</a>
+        </div>
+
+        <div id="signupStatus" role="status" aria-live="polite" style="margin-top:12px"></div>
+
+        <p class="muted" style="margin-top:12px">We will email a confirmation link if an email backend is configured. For now the demo stores a temporary account locally (remove before production).</p>
+      </form>
+
+      <aside style="flex:0 0 320px;min-width:260px;">
+        <div class="card">
+          <h3>Account benefits</h3>
+          <ul>
+            <li>Apply to present and upload demo audio</li>
+            <li>Manage your show schedule and contacts</li>
+            <li>Volunteer training and event sign-ups</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Safety & moderation</h3>
+          <p class="muted">Accounts are reviewed for presenter access. Misuse of airtime may result in suspension.</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Need help?</h3>
+          <p class="muted">Contact the station at <a href="mailto:emambyafm@gmail.com">emambyafm@gmail.com</a> for manual account support.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <small>© Emambya Radio — 95.4 FM</small>
+        <div class="muted">Broadcasting community news and music</div>
+      </div>
+      <div class="social">
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="X (Twitter)">X</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const form = document.getElementById('signupForm');
+      const pw = document.getElementById('password');
+      const confirm = document.getElementById('confirm');
+      const pwStrength = document.getElementById('pwStrength');
+      const pwHint = document.getElementById('pwHint');
+      const togglePw = document.getElementById('togglePw');
+      const status = document.getElementById('signupStatus');
+
+      function scorePassword(s){
+        let score = 0;
+        if(s.length >= 8) score++;
+        if(/[a-z]/.test(s) && /[A-Z]/.test(s)) score++;
+        if(/\d/.test(s)) score++;
+        if(/[^A-Za-z0-9]/.test(s)) score++;
+        return Math.min(score, 4);
+      }
+
+      pw.addEventListener('input', ()=>{
+        const score = scorePassword(pw.value);
+        pwStrength.value = score;
+        const labels = ['Very weak','Weak','Okay','Strong','Very strong'];
+        pwHint.textContent = labels[score];
+      });
+
+      togglePw.addEventListener('click', ()=>{
+        const shown = pw.type === 'text';
+        pw.type = shown ? 'password' : 'text';
+        confirm.type = shown ? 'password' : 'text';
+        togglePw.textContent = shown ? 'Show' : 'Hide';
+        togglePw.setAttribute('aria-pressed', String(!shown));
+      });
+
+      function setStatus(msg, ok=true){ status.textContent = msg; status.className = ok ? '' : 'muted'; }
+
+      form.addEventListener('submit', async (ev)=>{
+        ev.preventDefault();
+        setStatus('Creating account…');
+
+        // Honeypot
+        if(document.getElementById('fax').value){ setStatus('Submission rejected.', false); return; }
+
+        if(pw.value !== confirm.value){ setStatus('Passwords do not match', false); return; }
+        if(scorePassword(pw.value) < 2){ setStatus('Choose a stronger password', false); return; }
+
+        const payload = {
+          name: form.fullname.value.trim(),
+          email: form.email.value.trim(),
+          role: form.role.value,
+          invite: form.invite.value || null
+        };
+
+        // Attempt to POST to a server endpoint first
+        try{
+          const res = await fetch('/signup', {method:'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+          if(res.ok){ setStatus('Account created — check your email for a confirmation link. ✅'); form.reset(); return; }
+        }catch(_){ /* fall through to demo */ }
+
+        // Demo fallback: store a temporary record in localStorage (remove in production)
+        const demoKey = 'emambya_demo_accounts_v1';
+        const accounts = JSON.parse(localStorage.getItem(demoKey) || '[]');
+        accounts.push({email: payload.email, name: payload.name, role: payload.role, created: new Date().toISOString()});
+        localStorage.setItem(demoKey, JSON.stringify(accounts));
+
+        setStatus('Demo account created locally — check the console for details (remove before production). ✅');
+        console.info('Demo accounts:', accounts);
+        form.reset();
+      });
+
+    })();
+  </script>
+</body>
+</html>

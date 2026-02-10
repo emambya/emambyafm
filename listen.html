@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Listen — Emambya Radio 95.4</title>
+  <meta name="description" content="Listen to Emambya Radio — FM 95.4 and live web stream. Instructions for mobile, desktop players and how to report reception issues." />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="page-root">
+  <a class="visually-hidden" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Emambya Radio 95.4 Home">
+        <img src="emambya logo 1.png" alt="Emambya Radio 95.4 logo" class="logo">
+        <div class="brand-text">
+          <strong>Emambya Radio</strong>
+          <small>95.4 FM</small>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="listen.html" aria-current="page" class="listen-link">Listen</a>
+        <a href="contact.html">Contact</a>
+        <a href="LOGIN.HTML/login.html" class="login-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1>Listen live — <span class="accent">95.4 FM</span></h1>
+          <p class="tagline">Tune in on FM or listen online — live shows, local news and music.</p>
+          <p class="muted">If you have reception issues or need the stream for community events, contact us.</p>
+
+          <div class="player" id="player" aria-label="Live audio player">
+            <div class="player-left">
+              <div class="live-badge" aria-hidden="true">LIVE</div>
+              <div class="now-playing">
+                <div id="np-title">Emambya Radio — Live</div>
+                <div id="np-sub" class="muted">FM 95.4 • Web stream available</div>
+              </div>
+            </div>
+
+            <div class="player-controls" role="group" aria-label="player controls">
+              <button id="playBtn" class="btn btn-primary" aria-pressed="false">▶ Play</button>
+              <label class="visually-hidden" for="volume">Volume</label>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="volume control">
+            </div>
+          </div>
+
+          <div class="stream-note" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px">
+            <div>FM: <strong>95.4</strong></div>
+            <div>Stream URL: <code id="streamLabel">(not set)</code></div>
+            <div id="streamActions" style="margin-left:auto;display:flex;gap:8px;align-items:center">
+              <button class="btn" id="copyUrl">Copy URL</button>
+              <a id="openExtern" class="btn btn-ghost" href="#" target="_blank" rel="noopener">Open in player</a>
+              <button class="btn" id="downloadM3U">Download .m3u</button>
+            </div>
+          </div>
+
+          <p class="muted" style="margin-top:10px">Use the "Open in player" button to open the stream URL directly in VLC, Winamp or your phone's default player.</p>
+
+          <div class="quick-links" style="margin-top:14px">
+            <a class="btn" href="schedule.html">See schedule</a>
+            <a class="btn btn-ghost" href="contact.html">Report reception issue</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="wave"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="howto-h" style="margin-top:18px">
+      <h2 id="howto-h">How to listen</h2>
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <h3>On FM</h3>
+          <p>Set your radio to <strong>95.4 FM</strong>. For best reception: position the antenna vertically and place the radio near a window.</p>
+        </div>
+        <div class="card">
+          <h3>On desktop</h3>
+          <p>Click <strong>Play</strong>, or use <em>Open in player</em> to open the stream in VLC or another desktop player. Use the copy button to paste the URL into a third-party app.</p>
+        </div>
+        <div class="card">
+          <h3>On mobile</h3>
+          <p>Open the stream URL in your phone's browser or add to apps like VLC for mobile. For persistent listening, add this page to your home screen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="tech-h" style="margin-top:18px">
+      <h2 id="tech-h">Technical details & embed</h2>
+      <p class="muted">Below are sample links you can give to community partners or embed in apps. Replace <code>STREAM_URL</code> with your actual stream.</p>
+
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <h3>Recommended stream (example)</h3>
+          <p><code id="exampleUrl">https://asiimwe-cedrick.mixlr.com/events/4825392</code></p>
+          <p class="muted">Format: HTTP (HLS/MP3) or Icecast/Shoutcast. Contact us for a direct HLS endpoint for mobile apps.</p>
+        </div>
+
+        <div class="card">
+          <h3>Embed snippet</h3>
+          <pre class="code">&lt;audio src="STREAM_URL" controls&gt;&lt;/audio&gt;</pre>
+          <p class="muted">Use the simple snippet for partners who want a quick embed.</p>
+        </div>
+
+        <div class="card">
+          <h3>Accessibility</h3>
+          <p>We provide an HTML5 stream and a low-bitrate fallback on request for low-bandwidth listeners. Email <a href="mailto:accessibility@emambyaradio.org">accessibility@emambyaradio.org</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-cta container" style="margin-top:28px">
+      <div>
+        <h2>Community listening</h2>
+        <p>Want us to stream at your event or community centre? We can provide a clean feed and promotional materials.</p>
+        <a class="btn" href="contact.html">Request a community feed</a>
+      </div>
+      <div class="muted" style="max-width:320px;text-align:right">
+        <small>© Emambya Radio — 95.4 FM</small>
+        <div>Broadcasting community news and music</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <small>© Emambya Radio — 95.4 FM</small>
+        <div class="muted">Broadcasting community news and music</div>
+      </div>
+      <div class="social">
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="X (Twitter)">X</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- audio element used by the player -->
+  <audio id="audio" preload="none" crossorigin="anonymous"></audio>
+
+  <script>
+    (function(){
+      // Default placeholder stream — replace with your actual stream URL
+      const DEFAULT_STREAM = 'https://asiimwe-cedrick.mixlr.com/events/4825392';
+      const streamUrl = DEFAULT_STREAM; // change to your real URL
+
+      const audio = document.getElementById('audio');
+      const playBtn = document.getElementById('playBtn');
+      const volume = document.getElementById('volume');
+      const streamLabel = document.getElementById('streamLabel');
+      const copyUrl = document.getElementById('copyUrl');
+      const openExtern = document.getElementById('openExtern');
+      const downloadM3U = document.getElementById('downloadM3U');
+      const npTitle = document.getElementById('np-title');
+      const npSub = document.getElementById('np-sub');
+
+      function setStream(url){
+        audio.src = url;
+        streamLabel.textContent = url;
+        openExtern.href = url;
+      }
+
+      function togglePlay(){
+        if(audio.paused){
+          audio.play().then(()=>{
+            playBtn.textContent = '⏸ Pause';
+            playBtn.setAttribute('aria-pressed','true');
+          }).catch(err=>{
+            // fallback: open in external player
+            window.open(streamUrl, '_blank', 'noopener');
+          });
+        } else {
+          audio.pause();
+          playBtn.textContent = '▶ Play';
+          playBtn.setAttribute('aria-pressed','false');
+        }
+      }
+
+      playBtn.addEventListener('click', togglePlay);
+      volume.addEventListener('input', e=> audio.volume = e.target.value);
+
+      copyUrl.addEventListener('click', async ()=>{
+        try{
+          await navigator.clipboard.writeText(streamLabel.textContent);
+          copyUrl.textContent = 'Copied';
+          setTimeout(()=> copyUrl.textContent = 'Copy URL', 1400);
+        }catch(_){
+          window.prompt('Copy the stream URL', streamLabel.textContent);
+        }
+      });
+
+      downloadM3U.addEventListener('click', ()=>{
+        const m3u = `#EXTM3U\n#EXTINF:-1,Emambya Radio 95.4\n${streamLabel.textContent}\n`;
+        const blob = new Blob([m3u], {type: 'audio/x-mpegurl'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'emambya-95-4.m3u'; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=> URL.revokeObjectURL(url), 3000);
+      });
+
+      // Basic now-playing placeholder — integrate with your metadata endpoint
+      function fetchNowPlaying(){
+        // Example: fetch('/status.json').then(r=>r.json()).then(updateNP)
+        // For now, show static text
+        npTitle.textContent = 'Live — Emambya Radio 95.4';
+        npSub.textContent = 'FM 95.4 • Online stream available';
+      }
+
+      // Initialize
+      setStream(streamUrl);
+      fetchNowPlaying();
+
+      // Expose for site scripts
+      window.__EMAMBYA = window.__EMAMBYA || {};
+      window.__EMAMBYA.streamUrl = streamUrl;
+
+    })();
+  </script>
+</body>
+</html>

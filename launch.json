@@ -1,0 +1,60 @@
+{
+  // Recommended launch configurations for a static site (EMAMBYA RADIO)
+  // - "file" launches are quick previews (no server)
+  // - Server-backed launches use tasks defined in .vscode/tasks.json (Python / npx)
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Open index.html — Edge (file)",
+      "type": "pwa-msedge",
+      "request": "launch",
+      "file": "${workspaceFolder}/index.html",
+      "webRoot": "${workspaceFolder}",
+      "description": "Open the local index.html file directly in Microsoft Edge (no server)."
+    },
+    {
+      "name": "Open index.html — Chrome (file)",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "file": "${workspaceFolder}/index.html",
+      "webRoot": "${workspaceFolder}",
+      "description": "Open the local index.html file directly in Google Chrome (no server)."
+    },
+    {
+      "name": "Serve folder with Python and open in Chrome (recommended)",
+      "type": "pwa-chrome",
+      "request": "launch",
+      "preLaunchTask": "Start Python HTTP server",
+      "url": "http://127.0.0.1:5500",
+      "webRoot": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "Serving HTTP on .* port (\\d+)",
+        "uriFormat": "http://127.0.0.1:%s",
+        "action": "openExternally"
+      },
+      "description": "Starts a simple Python server (port 5500) then opens the site in Chrome."
+    },
+    {
+      "name": "Serve folder with npx http-server and open in Edge",
+      "type": "pwa-msedge",
+      "request": "launch",
+      "preLaunchTask": "Start node http-server",
+      "url": "http://127.0.0.1:5500",
+      "webRoot": "${workspaceFolder}",
+      "serverReadyAction": {
+        "pattern": "Available on:.*:(\\d+)",
+        "uriFormat": "http://127.0.0.1:%s",
+        "action": "openExternally"
+      },
+      "description": "Starts a node-based static server (npx http-server) then opens Edge."
+    },
+    {
+      "name": "Attach to running Chrome/Edge",
+      "type": "pwa-chrome",
+      "request": "attach",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}",
+      "description": "Attach debugger to a manually-started browser instance (start Chrome/Edge with --remote-debugging-port=9222)."
+    }
+  ]
+}

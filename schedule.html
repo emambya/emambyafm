@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Schedule — Emambya Radio 95.4</title>
+  <meta name="description" content="Weekly schedule for Emambya Radio 95.4 — see who's on air today and the full weekly lineup." />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="page-root">
+  <a class="visually-hidden" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Emambya Radio 95.4 Home">
+        <img src="emambya logo 1.png" alt="Emambya Radio 95.4 logo" class="logo">
+        <div class="brand-text">
+          <strong>Emambya Radio</strong>
+          <small>95.4 FM</small>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="schedule.html" aria-current="page">Schedule</a>
+        <a href="listen.html" class="listen-link">Listen</a>
+        <a href="contact.html">Contact</a>
+        <a href="LOGIN.HTML/login.html" class="login-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" style="padding-bottom:8px">
+      <div class="hero-inner" style="grid-template-columns:1fr">
+        <div class="hero-content">
+          <h1>Weekly schedule</h1>
+          <p class="tagline">Know what's on — find shows by day, host or time.</p>
+          <p class="muted">All times local. Use the controls to print or download the schedule.</p>
+
+          <div class="quick-links" style="margin-top:14px">
+            <button class="btn" id="printBtn">Print / Save PDF</button>
+            <button class="btn btn-ghost" id="downloadIcs">Download .ics</button>
+            <a class="btn" href="contact.html">Suggest a show</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="today-h" style="margin-top:18px">
+      <div class="kv" style="justify-content:space-between;align-items:center">
+        <div>
+          <h2 id="today-h">Today on air</h2>
+          <p id="todaySubtitle" class="muted">Loading today's shows…</p>
+        </div>
+        <div class="muted">Timezone: local</div>
+      </div>
+
+      <div id="todaySchedule" class="schedule-preview-grid" style="margin-top:12px" aria-live="polite"></div>
+    </section>
+
+    <hr style="margin:28px 0;border:none;border-top:1px solid rgba(255,255,255,0.04)">
+
+    <section aria-labelledby="full-h">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 id="full-h">Full weekly lineup</h2>
+        <label class="muted" for="dayFilter">Jump to day:</label>
+        <select id="dayFilter" style="max-width:160px">
+          <option value="all">All days</option>
+          <option value="mon">Monday</option>
+          <option value="tue">Tuesday</option>
+          <option value="wed">Wednesday</option>
+          <option value="thu">Thursday</option>
+          <option value="fri">Friday</option>
+          <option value="sat">Saturday</option>
+          <option value="sun">Sunday</option>
+        </select>
+      </div>
+
+      <div id="scheduleFull" class="grid" style="margin-top:12px"></div>
+
+      <p class="muted" style="margin-top:12px">Don’t see your favourite show? <a href="contact.html">Ask the presenter to submit a schedule update</a>.</p>
+    </section>
+
+    <section class="contact-cta" style="margin-top:28px">
+      <div>
+        <h2>Want a slot?</h2>
+        <p>Applications are open for new community shows — training provided.</p>
+        <a class="btn" href="contact.html">Apply to present</a>
+      </div>
+      <div class="muted" style="max-width:320px;text-align:right">
+        <small>© Emambya Radio — 95.4 FM</small>
+        <div>Broadcasting community news and music</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <small>© Emambya Radio — 95.4 FM</small>
+        <div class="muted">Broadcasting community news and music</div>
+      </div>
+      <div class="social">
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="X (Twitter)">X</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Minimal client-side schedule (placeholder). Replace with real JSON or wire to your CMS. */
+    (function(){
+      const schedule = {
+        mon: [
+          {title: 'AKANYANGO', time: '05:00 — 10:00', host: 'Morning Team'},
+          {title: 'TUKURAKURANE', time: '10:00 — 14:00', host: 'Maiwe & Friends'},
+          {title: 'Community Hour', time: '14:00 — 15:00', host: 'Local Reporters'}
+        ],
+        tue: [
+          {title: 'AKANYANGO', time: '05:00 — 10:00', host: 'Morning Team'},
+          {title: 'TUKURAKURANE', time: '10:00 — 14:00', host: 'Maiwe & Friends'},
+          {title: 'Youth Voices', time: '18:00 — 19:30', host: 'Youth Collective'}
+        ],
+        wed: [
+          {title: 'AKANYANGO', time: '05:00 — 10:00', host: 'Morning Team'},
+          {title: 'TUKURAKURANE', time: '10:00 — 14:00', host: 'Maiwe & Friends'},
+          {title: 'Arts & Culture', time: '16:00 — 17:00', host: 'Cultural Desk'}
+        ],
+        thu: [
+          {title: 'AKANYANGO', time: '05:00 — 10:00', host: 'Morning Team'},
+          {title: 'TUKURAKURANE', time: '10:00 — 14:00', host: 'Maiwe & Friends'},
+          {title: 'Local Business', time: '12:30 — 13:00', host: 'Soko Segment'},
+        ],
+        fri: [
+          {title: 'AKANYANGO', time: '05:00AM, — 10:00AM', host: 'TUMWESIGE CAROLINE AND ODOMAL'},
+          {title: 'TUKURAKURANE', time: '10:00 — 14:00', host: 'Maiwe & Friends'},
+          {title: 'Night Mix', time: '22:00 — 01:00', host: 'Guest DJs'},
+        ],
+        sat: [
+          {title: 'SISIMUKA', time: '05:00AM— 8:00AM', host: 'NICHOLAS AMOOTI AND GODFREY'},
+          {title: 'IRAKA RYAWE', time: '8:00AM — 12:00NOON', host: 'CAROL/DUMURA/NICKY PART 1'},
+          {title: 'SATURDAY REQUEST', time: '12:00PM— 1:30PM', host: 'GODFREY'},
+          {title: 'FARMERS PROGRAM', time: '1:30PM — 2:00PM', host: 'GERESOME AND JJ BRANDON'},
+          {title: 'COUNTDOWN TOP 20', time: '02:00PM— 4:00PM', host: 'NCIKY PART 1'},
+          {title: 'EKYEREREZI KYE MIZANO', time: '4:00PM — 6:00PM', host: 'MADIBA/WASHINGTON'},
+          {title: 'GYEBALE', time: '6:00PM— 10:00PMM', host: 'MAKUNE/GODFREY'},
+          {title: 'SATURDAY DANCE FORCE', time: '10:00PMM — 02:00AM', host: 'SAAZI WILLIAM'},
+          {title: 'SATURDAY WEEKEND JAM', time: '02:00AM— 5:00AM', host: 'DUMULA'},
+          ],
+        sun: [
+          {title: 'Sunday Gospel', time: '05:00AM — 09:00AM', host: 'ODOMAL'},
+          {title: 'EDUCATION PROGRAM', time: '9:00AM — 10:00AM', host: 'RAYMOND .K.'},
+            {title: 'DISCOVERING LOCAL TALENT', time: '11:00AM — 12:00PM', host: 'WASHINGTON'},
+              {title: 'CHILDRENS VOICE', time: '12:00PM — 1:00PM', host: 'DUMULA'},
+                 {title: 'KADONGO KAMU', time: '1:00PM — 3:00PM', host: 'MADIBA AND DUMULA'},
+                    {title: 'COMMUNITY POLICING', time: '3:00PM — 4:00PM', host: 'NICKY PART 1'},
+                       {title: 'COUNTRY MUSIC', time: '4:00PM — 5:00PM', host: 'GODFREY'},
+        ]
+      };
+
+      const dayNames = {0:'sun',1:'mon',2:'tue',3:'wed',4:'thu',5:'fri',6:'sat'};
+      const dayLabels = {mon:'Monday', tue:'Tuesday', wed:'Wednesday', thu:'Thursday', fri:'Friday', sat:'Saturday', sun:'Sunday'};
+
+      const scheduleFull = document.getElementById('scheduleFull');
+      const todaySchedule = document.getElementById('todaySchedule');
+      const todaySubtitle = document.getElementById('todaySubtitle');
+      const dayFilter = document.getElementById('dayFilter');
+
+      function renderDay(dayKey){
+        const items = schedule[dayKey] || [];
+        const wrapper = document.createElement('div');
+        wrapper.className = 'card';
+        wrapper.setAttribute('data-day', dayKey);
+
+        const h = document.createElement('h3');
+        h.textContent = dayLabels[dayKey] || dayKey;
+        wrapper.appendChild(h);
+
+        if(!items.length){
+          const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No scheduled shows.'; wrapper.appendChild(p);
+        } else {
+          items.forEach(it => {
+            const el = document.createElement('div'); el.className = 'schedule-item';
+            el.innerHTML = `<div><strong>${it.title}</strong><div class="muted">${it.host}</div></div><div class="muted">${it.time}</div>`;
+            wrapper.appendChild(el);
+          });
+        }
+        return wrapper;
+      }
+
+      function renderFull(filter){
+        scheduleFull.innerHTML = '';
+        const keys = filter && filter !== 'all' ? [filter] : ['mon','tue','wed','thu','fri','sat','sun'];
+        keys.forEach(k => scheduleFull.appendChild(renderDay(k)));
+      }
+
+      function renderToday(){
+        const todayKey = dayNames[new Date().getDay()];
+        const items = schedule[todayKey] || [];
+        todaySchedule.innerHTML = '';
+        if(!items.length){
+          todaySubtitle.textContent = 'No scheduled shows today.';
+          const p = document.createElement('div'); p.className = 'card muted'; p.textContent = 'No scheduled shows for today.'; todaySchedule.appendChild(p);
+          return;
+        }
+        todaySubtitle.textContent = `Showing ${dayLabels[todayKey]}`;
+        items.forEach(it => {
+          const el = document.createElement('div'); el.className = 'schedule-item';
+          el.innerHTML = `<div><strong>${it.title}</strong><div class="muted">${it.host}</div></div><div class="muted">${it.time}</div>`;
+          todaySchedule.appendChild(el);
+        });
+      }
+
+      // ICS generator (simple) — creates recurring weekly events for visible schedule
+      function generateIcs(){
+        const now = new Date();
+        const lines = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Emambya Radio//Schedule//EN'
+        ];
+
+        Object.keys(schedule).forEach((dayKey)=>{
+          const items = schedule[dayKey];
+          if(!items) return;
+          items.forEach(it => {
+            // ICS with a weekly RRULE for display purposes (no exact start datetime provided)
+            const uid = `${it.title.replace(/\s+/g,'')}-${dayKey}@emambyaradio.local`;
+            lines.push('BEGIN:VEVENT');
+            lines.push(`UID:${uid}`);
+            lines.push(`SUMMARY:${it.title} — ${it.host}`);
+            lines.push(`DESCRIPTION:Listen live on Emambya Radio 95.4`);
+            lines.push('RRULE:FREQ=WEEKLY;BYDAY=' + dayKey.toUpperCase().slice(0,2));
+            lines.push('END:VEVENT');
+          });
+        });
+
+        lines.push('END:VCALENDAR');
+        const blob = new Blob([lines.join('\r\n')], {type: 'text/calendar;charset=utf-8'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'emambya-schedule.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url), 5000);
+      }
+
+      // Wire controls
+      renderFull('all');
+      renderToday();
+
+      dayFilter.addEventListener('change', (e) => renderFull(e.target.value));
+      document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+      document.getElementById('downloadIcs').addEventListener('click', generateIcs);
+
+      // Expose small API for site JS (optional)
+      window.__EMAMBYA = window.__EMAMBYA || {};
+      window.__EMAMBYA.schedule = schedule;
+
+      // If the home page's schedulePreview exists, populate it (keeps both pages in sync)
+      const homePreview = document.getElementById('schedulePreview');
+      if(homePreview){
+        const todayKey = dayNames[new Date().getDay()];
+        const items = schedule[todayKey] || [];
+        homePreview.innerHTML = items.length ? items.slice(0,3).map(it => `<div class="schedule-item"><div><strong>${it.title}</strong><div class="muted">${it.host}</div></div><div class="muted">${it.time}</div></div>`).join('') : '<div class="muted">No shows listed for today.</div>';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "name": "Emambya Radio 95.4",
+  "short_name": "Emambya 95.4",
+  "description": "Community radio — live shows, local news and music from Emambya Radio 95.4.",
+  "lang": "en-US",
+  "start_url": "/?utm_source=homescreen",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071426",
+  "theme_color": "#ff6b35",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Listen Live",
+      "short_name": "Listen",
+      "description": "Open the live player",
+      "url": "/?action=listen",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Today's schedule",
+      "short_name": "Schedule",
+      "description": "See today's shows",
+      "url": "/schedule.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Request a song",
+      "short_name": "Request",
+      "description": "Send a request to the studio",
+      "url": "/contact.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Station dashboard",
+      "short_name": "Dashboard",
+      "description": "Open station admin (login required)",
+      "url": "/LOGIN.HTML/Dashboard.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    { "src": "assets/shot-1.png", "sizes": "1200x800", "type": "image/png" }
+  ],
+  "prefer_related_applications": false
+}

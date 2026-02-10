@@ -1,0 +1,19 @@
+{
+    "webDeployer.deployments": [
+        {
+            "name": "local server",
+            "type": "https",
+            "host": "https",
+            "port": 443,
+            "username": "cedrick",
+            "remotePath": "/index.html",
+            "localPath": "dist",
+            "exclude": [
+                "node_modules/**",
+                ".git/**",
+                ".vscode/**",
+                "*.log"
+            ]
+        }
+    ]
+}

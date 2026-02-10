@@ -1,0 +1,141 @@
+ 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emambya Radio 95.4 — Live</title>
+  <meta name="description" content="Emambya Radio 95.4 — community radio: live shows, news, and music." />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  </head>
+<body class="page-root">
+  
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Emambya Radio 95.4 Home">
+        <img src="emambya logo 1.png" alt="Emambya Radio 95.4 logo" class="logo">
+        <div class="brand-text">
+          <strong>Emambya Radio</strong>
+          <small>95.4 FM</small>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="about.html">ABOUT</a>
+        <a href="schedule.html">SCHEDULE</a>
+        <a href="listen.html" class="listen-link">Listen</a>
+        <a href="contact.html">CONTACT</a>
+        <a href="login.html" class="login-link">LOGIN</a>
+        <a href="signin.html"class="signin-lnik">SIGNIN</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="videos.html">videos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <link rel="stream"href="stream.js">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <h1>Emambya Radio <span class="accent">95.4</span></h1>
+          <p class="tagline">Live — Community voices, local news, and great music</p>
+
+          <div class="player" id="player" aria-label="Live audio player">
+            <div class="player-left">
+              <div class="live-badge" aria-hidden="true">LIVE</div>
+              <div class="now-playing">
+                <div id="np-title">—</div>
+                <div id="np-sub" class="muted">Tune in for shows &amp; news</div>
+              </div>
+            </div>
+
+            <div class="player-controls" role="group" aria-label="player controls">
+              <button id="playBtn" class="btn btn-primary" aria-pressed="false">▶ Play</button>
+              <label class="visually-hidden" for="volume">Volume</label>
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="volume control">
+            </div>
+
+          </div>
+
+          <div class="">Stream URL: <code id="link">https://asiimwe-cedrick.mixlr.com/events/4825392</code></div>
+          <div class="quick-links">
+            <a class="btn" href="schedule.html">See schedule</a>
+            <a class="btn btn-ghost" href="contact.html">Request a song</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="wave"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shows container" id="shows">
+      <h2>Featured shows</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>AKANYANGO</h3>
+          <p class="muted">MON-FRI• 5:00AM — 10:00AM</p>
+          <p>Local news, traffic, and community features to start your day.</p>
+        </article>
+        <article class="card">
+          <h3>TUKURAKURANE</h3>
+          <p class="muted">MON-FRI• 10:00AM — 2:00PM</p>
+          <p>Development  from across the region and  the country.</p>
+        </article>
+        <article class="card">
+          <h3>LINDA OMUTINDO</h3>
+          <p class="muted">MON-FRI• 2:00PM— 4:00PM</p>
+          <p>Eclectic music mixes and guest.</p>
+        </article>
+        <article class="card">
+         <h3>SPORTS</h3>
+          <p class="muted">MON-FRI• 4:00PM— 6:00AM</p>
+          <p>Local sports news, international sports, and community features to start your day.</p>
+        </article>
+        <article class="card">
+          <h3>AKAIRIRIZI</h3>
+          <p class="muted">MON-FRI• 6:00AM — 10:00PM</p>
+          <p>Development  from across the region and  the country.</p>
+        </article>
+        <article class="card">
+          <h3>NEWS ROUNDUP </h3>
+          <p class="muted">MON-FRI• 10:00PM— 11:00PM</p>
+          <p>All news across the world.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="schedule-preview container" aria-labelledby="sched-h">
+      <h2 id="sched-h">Today's schedule</h2>
+      <div id="schedulePreview" class="schedule-preview-grid">Loading…</div>
+      <p class="muted"><a href="schedule.html">Full weekly schedule →</a></p>
+    </section>
+
+    <section class="contact-cta container">
+      <h2>Get in touch</h2>
+      <p>Questions, requests or advertising — we want to hear from you.</p>
+      <a class="btn" href="contact.html">Contact the station</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <small>© Emambya Radio — 95.4 FM</small>
+        <div class="muted">Broadcasting community news and music</div>
+      </div>
+      <div class="social">
+        <a href="EmambyaFM" link="EmambyaFM">Facebook</a>
+        <a href="@emambyafmradio" link="tiktok.com">TikTok</a>
+        <a href="0793336556" link="0793336556">Whatsapp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- lightweight player (JS handles stream) -->
+  <audio id="audio" preload="[Mp3jaja.com Music] See You Tonight - Omega 256 X Cindy Sanyu.mp3" crossorigin="anonymous"></audio>
+  <script src="stream.js" defer></script>
+</body>
+</html>

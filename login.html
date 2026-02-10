@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Emambya Radio 95.4</title>
+  <meta name="description" content="Login to Emambya Radio — staff and presenter access (demo)." />
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body class="page-root">
+  <a class="visually-hidden" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Emambya Radio 95.4 Home">
+        <img src="emambya logo 1.png" alt="Emambya Radio 95.4 logo" class="logo">
+        <div class="brand-text">
+          <strong>Emambya Radio</strong>
+          <small>95.4 FM</small>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="listen.html" class="listen-link">Listen</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" aria-current="page" class="login-link">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" style="padding-bottom:8px">
+      <div class="hero-inner" style="grid-template-columns:1fr">
+        <div class="hero-content">
+          <h1>Staff & presenter login</h1>
+          <p class="tagline">Secure access for presenters, editors and station staff.</p>
+          <p class="muted">This page contains a demo front-end only — integrate with a secure server-side auth provider before going live.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:18px;display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+      <form id="loginForm" class="card" style="flex:1 1 420px;min-width:280px" autocomplete="on" aria-describedby="login-desc">
+        <!-- For static hosts: keep hidden form-name if you wire to a form service -->
+        <input type="hidden" name="form-name" value="login">
+
+        <h2>Sign in</h2>
+        <p id="login-desc" class="muted">Sign in with your staff account. Contact the station if you need access.</p>
+
+        <label for="user">Email</label>
+        <input id="user" name="user" type="email" inputmode="email" required placeholder="name@emambyaradio.org" autocomplete="username">
+
+        <label for="pass">Password</label>
+        <input id="pass" name="pass" type="password" required minlength="8" placeholder="••••••••" autocomplete="current-password">
+
+        <!-- simple honeypot -->
+        <label class="visually-hidden" for="addr">Street address (leave empty)</label>
+        <input id="addr" name="addr" class="visually-hidden" autocomplete="off" tabindex="-1">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:12px">
+          <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="remember"> Remember me</label>
+          <a href="mailto:security@emambyaradio.org" class="muted">Forgot password?</a>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:16px;align-items:center">
+          <button class="btn btn-primary" type="submit">Sign in</button>
+          <button class="btn btn-ghost" type="reset">Clear</button>
+          <a class="btn" href="contact.html">Request access</a>
+        </div>
+
+        <div id="loginStatus" role="status" aria-live="polite" style="margin-top:12px"></div>
+
+        <p class="muted" style="margin-top:12px">Security note: never perform authentication solely on the client. Use HTTPS, server-side sessions or a third-party auth provider (Auth0, Firebase, etc.).</p>
+
+        <!-- demo-only: remove in production -->
+        <div class="muted" style="margin-top:12px;font-size:0.95rem">Demo credentials for local testing: <code>demo@emambyaradio.org</code> / <code>demo1234</code></div>
+      </form>
+
+      <aside style="flex:0 0 320px;min-width:260px;">
+        <div class="card">
+          <h3>Why secure login?</h3>
+          <ul>
+            <li>Protect show schedules and pre-recorded audio.</li>
+            <li>Limit access to account settings and billing.</li>
+            <li>Audit presenter uploads and on-air changes.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Staff resources</h3>
+          <p class="muted">Presenter handbook, upload guides and technical contact details are available after sign-in. For immediate help, email <a href="mailto:engineering@emambyaradio.org">engineering@emambyaradio.org</a>.</p>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3>Admin</h3>
+          <p class="muted">If you administer this site and need a secure setup, consider server-side sessions, rate-limiting and MFA.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <small>© Emambya Radio — 95.4 FM</small>
+        <div class="muted">Broadcasting community news and music</div>
+      </div>
+      <div class="social">
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="X (Twitter)">X</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const form = document.getElementById('loginForm');
+      const status = document.getElementById('loginStatus');
+
+      function setStatus(msg, ok=true){
+        status.textContent = msg;
+        status.className = ok ? '' : 'muted';
+      }
+
+      form.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        setStatus('Signing in…');
+
+        const data = {
+          user: form.user.value.trim(),
+          pass: form.pass.value,
+          remember: !!document.getElementById('remember').checked
+        };
+
+        // Honeypot check
+        if(document.getElementById('addr').value){
+          setStatus('Bot detected — submission rejected.', false);
+          return;
+        }
+
+        // Demo behaviour: try server endpoint, otherwise simulate a safe local response
+        try{
+          const res = await fetch('/login', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify(data)
+          });
+
+          if(res.ok){
+            setStatus('Signed in — redirecting… ✅');
+            setTimeout(()=> window.location.href = '/studio.html', 800);
+            return;
+          }
+
+          // fallback to client-only demo check (REMOVE for production)
+        }catch(_){ /* ignore — fall back to demo */ }
+
+        // demo-only credential check (for local testing). Remove in production.
+        if(data.user === 'demo@emambyaradio.org' && data.pass === 'demo1234'){
+          setStatus('Demo sign-in successful — redirecting… ✅');
+          setTimeout(()=> window.location.href = '/studio.html', 700);
+          return;
+        }
+
+        setStatus('Sign-in failed. If you cannot sign in, contact the station.', false);
+      });
+
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Python HTTP server",
+      "type": "shell",
+      "command": "python -m http.server 5500",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "isBackground": true,
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": [
+          {
+            "regexp": "Serving HTTP on .* port (\\d+)",
+            "file": 1,
+            "message": 0
+          }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".+",
+          "endsPattern": "Serving HTTP on .* port (\\d+)"
+        }
+      }
+    },
+    {
+      "label": "Start node http-server",
+      "type": "shell",
+      "command": "npx http-server -p 5500",
+      "group": "build",
+      "isBackground": true,
+      "presentation": { "reveal": "silent", "panel": "shared" },
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": [
+          {
+            "regexp": "Available on:.*:(\\d+)",
+            "file": 1,
+            "message": 0
+          }
+        ],
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".+",
+          "endsPattern": "Available on:.*:(\\d+)"
+        }
+      }
+    }
+  ]
+}
