@@ -1,0 +1,104 @@
+/*
+  styes.css — Modern, accessible stylesheet for Emambya Radio 95.4
+  - Drop-in: matches classes used in the project (index.html, listen.html, schedule.html, etc.)
+  - Focus: responsive layout, high contrast, accessible controls, small filesize
+  - How to use: <link rel="stylesheet" href="css/styes.css"> (will override older rules if placed after them)
+*/
+:root{
+  --bg-900: rgba(7, 12, 8, 0);   /* page background */
+  --panel: rgba(221, 166, 14, 0.945);
+  --glass: rgba(150, 70, 150, 0.404);
+  --accent: #ff6b35;  /* primary brand color */
+  --accent-2: #ff3a6b;
+  --text: rgba(236, 236, 236, 0.993);
+  --muted: #f0f3f7fa;
+  --success: hsla(266, 33%, 48%, 0.938);
+  --danger: #df199d;
+  --radius: 14px;
+  --container: 1100px black;
+  --shadow-1: 0 6px 30px greenyellow;
+  --glass-border:orange;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, 'Helvetica Neue', Arial;
+  color-scheme: dark;
+}
+/* Reset + sensible defaults */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--bg-900) 0%, #04102a 70%);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.45}
+img{max-width:100%;height:auto;display:block}
+.container{max-width:var(--container);margin:0 auto;padding:28px}
+a{color:var(--accent);text-decoration:none}
+a:hover, a:focus{opacity:0.95}
+/* Header */
+.site-header:{padding:18px 0;border-bottom: 1px (solid gold);backdrop-filter:blur(6px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;gap:12px;align-items:center;color:inherit}
+.brand .logo{width:56px;height:56px;border-radius:12px;flex:0 0 56px}
+.brand-text strong{display:block;font-size:1rem;letter-spacing:0.4px}
+.brand-text small{display:block;color:var(--muted);font-size:0.82rem}
+.main-nav{display:flex;gap:18px;align-items:center}
+.main-nav a{color:var(--muted);font-weight:600;padding:6px 8px;border-radius:8px}
+.main-nav a:hover, .main-nav a:focus{color:var(--text);background:rgba(255,255,255,0.02)}
+/* Hero */
+.hero{padding:44px 0}
+.hero-inner{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+.hero-content h1{font-size:2.2rem;margin:0 0 6px 0;letter-spacing:-0.02em}
+.hero-content .accent{color:var(--accent)}
+.tagline{color:var(--muted);margin-bottom:14px}
+.hero-art{display:flex;align-items:center;justify-content:center}
+.hero-art .wave{width:260px;height:200px;background:radial-gradient(circle at 20% 30%, rgba(255,107,53,0.14), transparent 18%), radial-gradient(circle at 80% 70%, rgba(255,58,107,0.09), transparent 20%);border-radius:20px}
+/* Player */
+.player{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:var(--radius);box-shadow:var(--shadow-1);border:1px solid var(--glass-border)}
+.player-left{display:flex;align-items:center;gap:14px}
+.live-badge{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:6px 10px;border-radius:999px;font-weight:700;font-size:0.75rem;color:white;letter-spacing:0.5px}
+.now-playing{display:flex;flex-direction:column}
+#np-title{font-weight:700}
+#np-sub{color:var(--muted);font-size:0.92rem}
+.player-controls{display:flex;gap:12px;align-items:center}
+.btn{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);padding:10px 14px;border-radius:12px;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease}
+.btn:active{transform:translateY(1px)}
+.btn:focus{outline:3px solid greenyellow}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:rgb(115, 81, 179);box-shadow:0 8px 30px rgba(255,107,53,0.12)}
+.btn-ghost{background:transparent;border:1px solid goldenrod}
+input[type=range]{width:110px}
+.stream-note{margin-top:10px;color:var(--muted);font-size:0.92rem}
+.quick-links{margin-top:14px;display:flex;gap:12px}
+/* Content */
+.shows h2, .schedule-preview h2{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+.card{background:linear-gradient(greenyellow), rgba(0, 0, 0, 0.01));padding: 18px;border-radius:14px;border:1px solid rgba(255,255,255,0.02)}
+.schedule-preview-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.schedule-item{display:flex;justify-content:space-between;background:var(--glass);padding:10px;border-radius:10px;align-items:center}
+.contact-cta{margin:36px 0;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:14px;display:flex;justify-content:space-between;align-items:center}
+/* Forms and listen page */
+input[type=text], input[type=url], textarea, select{background:rgba(255,255,255,0.02);border:1px solid rgba(26, 11, 63, 0.04);color:var(--text);padding:10px;border-radius:10px;width:100%}
+label{display:block;font-size:0.95rem;color:var(--muted)}
+iframe{border-radius:12px}
+.preview-audio{width:100%;max-width:100%}
+/* Footer */
+.site-footer{padding:20px 0;margin-top:40px;border-top:1px solid rgba(68, 124, 53, 0.788)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.social{display:flex;gap:10px}
+.social a{color:var(--muted);font-weight:600}
+/* Utilities */
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+.muted{color:var(--muted)}
+.code{background:rebeccapurple;padding:6px 8px;border-radius:6px;font-family:monospace}
+.kv{display:flex;gap:10px;align-items:center}
+/* Responsive */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .player{flex-direction:column;align-items:flex-start}
+  .player-controls{width:100%;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:0.001ms!important;transition-duration:0.001ms!important}
+}
+/* Small helpers for contrast/printing */
+@media print{
+  body{background:orange;color:rgb(201, 17, 170)}
+  .site-header,.site-footer,.player,.hero-art{display:none}
+  .container{padding:0}
+}
+/* End of file */
